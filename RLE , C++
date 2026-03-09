@@ -1,0 +1,89 @@
+#include <iostream>
+#include <string>
+#include <cctype>
+
+using namespace std;
+
+string compressRLE(const string& input) {
+    if (input.empty()) return "";
+
+    string result = "";
+    int count = 1;
+
+    for (size_t i = 1; i <= input.length(); i++) {
+
+        if (i < input.length() && input[i] == input[i - 1]) {
+            count++;
+        } 
+        else {
+            result += input[i - 1];
+            result += to_string(count);
+            count = 1;
+        }
+    }
+
+    return result;
+}
+string decompressRLE(const string& input) {
+    string result = "";
+
+    for (size_t i = 0; i < input.length(); i++) {
+
+        char ch = input[i];
+        string num = "";
+
+        i++;
+
+        while (i < input.length() && isdigit(input[i])) {
+            num += input[i];
+            i++;
+        }
+
+        int count = stoi(num);
+
+        for (int j = 0; j < count; j++) {
+            result += ch;
+        }
+
+        i--;
+    }
+
+    return result;
+}
+
+int main() {
+
+    int choice;
+    string text;
+
+    cout << "===== RLE PROGRAM =====\n";
+    cout << "1. Compress\n";
+    cout << "2. Decompress\n";
+    cout << "Choose option: ";
+    cin >> choice;
+
+    cin.ignore();
+
+    cout << "Enter text: ";
+    getline(cin, text);
+
+    if (choice == 1) {
+
+        string compressed = compressRLE(text);
+        cout << "Compressed: " << compressed << endl;
+
+    } 
+    else if (choice == 2) {
+
+        string decompressed = decompressRLE(text);
+        cout << "Decompressed: " << decompressed << endl;
+
+    } 
+    else {
+
+        cout << "Invalid option\n";
+
+    }
+
+    return 0;
+}

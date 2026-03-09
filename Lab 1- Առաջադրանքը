@@ -1,0 +1,7 @@
+Թեմա: Համակարգչի հատկանիշների ստացում (System fingerprint, Hardware configuration)
+
+Ներկայացվող ֆայլեր:
+
+1․ system_info.sh — Linux bash script համակարգի տվյալների ստացման համար:
+2․ system_info.cpp — C++ ծրագիր պարամետրերի արտածման համար:
+
